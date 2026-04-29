@@ -1,0 +1,60 @@
+{
+  "name": "@vouch-protocol/amnesia",
+  "version": "0.1.0-alpha.1",
+  "description": "Local developer utility that gives LLM coding assistants persistent, deterministically-enforced operational memory. Captures rules declared in chat or source comments, compacts them into a policy artifact, and enforces them at egress (git push) before code leaves the machine.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "amnesia": "bin/amnesia"
+  },
+  "files": [
+    "dist/",
+    "bin/",
+    "CLAUDE.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "node --test --import tsx tests/*.test.ts",
+    "lint": "eslint 'src/**/*.ts'",
+    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
+    "start:synapse": "tsx src/synapse/daemon.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": [
+    "llm",
+    "ai",
+    "coding-assistant",
+    "policy",
+    "egress-control",
+    "git-hooks",
+    "claude-code",
+    "cursor",
+    "ip-protection",
+    "context-amnesia",
+    "vouch-protocol"
+  ],
+  "homepage": "https://github.com/vouch-protocol/amnesia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vouch-protocol/amnesia.git"
+  },
+  "bugs": "https://github.com/vouch-protocol/amnesia/issues",
+  "license": "Apache-2.0",
+  "author": "Ramprasad Anandam Gaddam"
+}

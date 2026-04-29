@@ -1,0 +1,27 @@
+# Build output
+dist/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local Amnesia state when developing locally
+.vouch/
+
+# Local config
+.env
+.env.local
+*.log
+
+# Claude Code local-only state (NEVER commit)
+.claude/
